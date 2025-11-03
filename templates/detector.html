@@ -1,0 +1,56 @@
+{% extends 'layout.html' %}
+{% block title %}Breed Detector{% endblock %}
+{% block content %}
+<div class="row justify-content-center" data-aos="fade-up">
+  <div class="col-lg-8">
+    <div class="card shadow-sm">
+      <div class="card-body p-4">
+        <h3 class="mb-3">Detect Dog Breed</h3>
+        <div id="dropZone" class="border border-2 border-dashed rounded-4 p-4 text-center bg-light" style="border-style:dashed;">
+          <i class="bi bi-cloud-arrow-up fs-1 text-primary"></i>
+          <p class="mb-2">Drag & drop an image here, or click to select</p>
+          <input id="fileInput" class="form-control" type="file" accept="image/*" style="display:none;">
+          <button id="selectBtn" class="btn btn-primary btn-rounded" type="button">Choose Image</button>
+        </div>
+        <form id="predictForm" action="{{ url_for('predict') }}" method="post" enctype="multipart/form-data" class="mt-3">
+          <input id="hiddenFile" type="file" name="file" accept="image/*" style="display:none;">
+          <button class="btn btn-success" type="submit"><i class="bi bi-search-heart me-1"></i> Predict Breed</button>
+        </form>
+        <div id="preview" class="mt-3" style="display:none;">
+          <img id="previewImg" src="#" alt="preview" class="img-fluid rounded-3 shadow-sm">
+        </div>
+        <p class="mt-3 text-muted">General pet advice only — always consult a veterinarian</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const dropZone = document.getElementById('dropZone');
+  const fileInput = document.getElementById('fileInput');
+  const hiddenFile = document.getElementById('hiddenFile');
+  const selectBtn = document.getElementById('selectBtn');
+  const preview = document.getElementById('preview');
+  const previewImg = document.getElementById('previewImg');
+
+  function setFile(file) {
+    const dt = new DataTransfer();
+    dt.items.add(file);
+    hiddenFile.files = dt.files;
+    preview.style.display = 'block';
+    const reader = new FileReader();
+    reader.onload = (e) => { previewImg.src = e.target.result; };
+    reader.readAsDataURL(file);
+  }
+
+  selectBtn.addEventListener('click', () => fileInput.click());
+  fileInput.addEventListener('change', (e) => { if (e.target.files[0]) setFile(e.target.files[0]); });
+
+  ['dragenter','dragover'].forEach(ev => dropZone.addEventListener(ev, (e) => { e.preventDefault(); dropZone.classList.add('bg-white'); }));
+  ['dragleave','drop'].forEach(ev => dropZone.addEventListener(ev, (e) => { e.preventDefault(); dropZone.classList.remove('bg-white'); }));
+  dropZone.addEventListener('drop', (e) => { const f = e.dataTransfer.files[0]; if (f) setFile(f); });
+  dropZone.addEventListener('click', () => fileInput.click());
+</script>
+{% endblock %}
+
+

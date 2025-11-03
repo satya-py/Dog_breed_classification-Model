@@ -1,0 +1,30 @@
+{% extends 'layout.html' %}
+{% block title %}Contact — Dog Breed{% endblock %}
+{% block content %}
+<div class="row justify-content-center" data-aos="fade-up">
+  <div class="col-lg-8">
+    <div class="card shadow-sm">
+      <div class="card-body p-4">
+        <h3>Contact</h3>
+        <p class="text-muted">Have questions? Reach out below.</p>
+        <form>
+          <div class="row g-2">
+            <div class="col-md-6">
+              <input class="form-control" type="text" placeholder="Your name">
+            </div>
+            <div class="col-md-6">
+              <input class="form-control" type="email" placeholder="Email">
+            </div>
+            <div class="col-12">
+              <textarea class="form-control" rows="4" placeholder="Message"></textarea>
+            </div>
+          </div>
+          <button class="btn btn-primary mt-3" type="button"><i class="bi bi-send"></i> Send</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+

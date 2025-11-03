@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>🐶 Dog Breed Classifier</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #f4f4f9;
+            text-align: center;
+            padding: 30px;
+        }
+        h1 { color: #333; }
+        form { margin-top: 20px; }
+        input[type=file] { padding: 10px; margin: 10px; }
+        button {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            cursor: pointer;
+            font-size: 16px;
+            border-radius: 5px;
+        }
+        button:hover { background-color: #45a049; }
+        .result {
+            margin-top: 30px;
+            background: white;
+            display: inline-block;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        img {
+            max-width: 300px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+        ul { list-style-type: none; padding: 0; }
+    </style>
+</head>
+<body>
+    <h1>🐾 Dog Breed Classifier</h1>
+    <p>Upload a dog image to predict its breed.</p>
+
+    <form action="/predict" method="post" enctype="multipart/form-data">
+        <input type="file" name="file" accept="image/*" required><br>
+        <button type="submit">Predict</button>
+    </form>
+
+    {% if message %}
+        <p><strong>{{ message }}</strong></p>
+    {% endif %}
+
+    {% if image_path %}
+        <img src="{{ image_path }}" alt="Uploaded Dog Image">
+    {% endif %}
+
+    {% if breed %}
+        <div class="result">
+            <h2>Predicted Breed: {{ breed }}</h2>
+            <p>Confidence: {{ confidence }}%</p>
+            <h3>Top 5 Predictions:</h3>
+            <ul>
+                {% for b, c in top5 %}
+                    <li>{{ b }} — {{ c }}%</li>
+                {% endfor %}
+            </ul>
+        </div>
+    {% endif %}
+</body>
+</html>

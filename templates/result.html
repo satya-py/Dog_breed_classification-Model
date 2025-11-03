@@ -1,0 +1,76 @@
+{% extends 'layout.html' %}
+{% block title %}Result — Dog Breed{% endblock %}
+{% block content %}
+<div class="row g-4">
+  <div class="col-lg-5">
+    <div class="card shadow-sm">
+      <img src="{{ image_path }}" class="card-img-top" alt="Dog image">
+      <div class="card-body">
+        <h4 class="card-title">{{ prediction.breed }}</h4>
+        <p class="mb-1"><strong>Confidence:</strong> {{ prediction.confidence }}%</p>
+        <p class="text-muted mb-0">Predicted on {{ prediction.created_at.strftime('%Y-%m-%d %H:%M') if prediction.created_at else '' }}</p>
+      </div>
+    </div>
+
+    <div class="card shadow-sm mt-3">
+      <div class="card-body">
+        <h5 class="mb-3">Top 5 Predictions</h5>
+        <ul class="list-group list-group-flush">
+          {% for b, c in top5 %}
+          <li class="list-group-item d-flex justify-content-between align-items-center">
+            {{ b }}
+            <span class="badge bg-secondary rounded-pill">{{ c }}%</span>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-7">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h5 class="mb-3">Breed Information</h5>
+        <p>{{ info.description or 'Information coming soon.' }}</p>
+
+        <div class="row">
+          <div class="col-md-6">
+            <p class="mb-1"><strong>Temperament:</strong> {{ info.temperament or 'Varies' }}</p>
+            <p class="mb-1"><strong>Weight & Size:</strong> {{ info.size or 'Varies' }}</p>
+            <p class="mb-1"><strong>Country of Origin:</strong> {{ info.origin or 'Unknown' }}</p>
+          </div>
+        </div>
+
+        <hr>
+        <h6>Care Tips</h6>
+        <ul>
+          <li><strong>Grooming:</strong> {{ info.care.grooming if info.care else 'Regular grooming' }}</li>
+          <li><strong>Exercise:</strong> {{ info.care.exercise if info.care else 'Daily exercise' }}</li>
+          <li><strong>Feeding:</strong> {{ info.care.feeding if info.care else 'Balanced diet' }}</li>
+        </ul>
+
+        <h6>Common Health Issues</h6>
+        <ul>
+          {% for h in info.health or [] %}
+          <li>{{ h }}</li>
+          {% endfor %}
+        </ul>
+
+        <h6>Vet Emergency Warnings</h6>
+        <ul>
+          {% for w in info.emergency_warnings or [] %}
+          <li>{{ w }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+
+    <div class="d-flex gap-2 mt-3">
+      <a class="btn btn-outline-primary" href="{{ url_for('upload') }}">Predict Another</a>
+      <a class="btn btn-outline-secondary" href="{{ url_for('history') }}">View History</a>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+
