@@ -16,9 +16,11 @@ from breed_info import BREED_INFO, DEFAULT_INFO
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 # Initialize Flask app with correct template folder
-app = Flask(__name__, 
-            template_folder=os.path.join(BASE_DIR, 'templates', 'auth'),
-            static_folder=os.path.join(BASE_DIR, 'static'))
+app = Flask(
+    __name__,
+    template_folder=os.path.join(BASE_DIR, 'templates'),
+    static_folder=os.path.join(BASE_DIR, 'static'),
+)
 
 # Configuration
 app.config['SECRET_KEY'] = 'your-secret-key-change-this-in-production'
@@ -285,7 +287,7 @@ def login():
         else:
             flash('Invalid username or password', 'danger')
     
-    return render_template('login.html')
+    return render_template('auth/login.html')
 
 @app.route('/register', methods=['GET', 'POST'])
 def register():
@@ -309,7 +311,7 @@ def register():
             flash('Registration successful! Please login.', 'success')
             return redirect(url_for('login'))
     
-    return render_template('register.html')
+    return render_template('auth/register.html')
 
 @app.route('/logout')
 @login_required

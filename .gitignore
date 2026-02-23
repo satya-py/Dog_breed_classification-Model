@@ -1,50 +1,30 @@
-# ------------------------------------
-# 1. PYTHON SPECIFIC FILES/DIRECTORIES
-# ------------------------------------
-# Byte-compiled / optimized / DLL files
-__pycache__/
-*.py[cod]
-*$py.class
-
-# Distribution / build files
-.Python
-build/
-dist/
+# Ignore Python virtual environment
 venv/
-env/
+.env/
+*.pyc
+__pycache__/
 
-# Environment files
-.env
-.venv
+# Ignore model weights & numpy large files
+*.h5
+*.npy
+*.pt
+*.pkl
+*.onnx
 
-# Pip requirements
-# Only include this if you generated requirements.txt, 
-# but generally, keep 'requirements.txt' tracked.
-# requirements.txt 
+# Ignore datasets / uploads
+uploads/
+dataset/
+instance/
+*.sqlite
 
-# ------------------------------------
-# 2. OPERATING SYSTEM / EDITOR FILES
-# ------------------------------------
-# VSCode settings (Optional, if you want to keep project-specific settings local)
-.vscode/
+# Ignore cache & logs
+cache/
+logs/
+*.log
 
-# Windows
-Thumbs.db
-ehthumbs.db
-
-# macOS
+# Ignore OS files
 .DS_Store
 
-# ------------------------------------
-# 3. PROJECT SPECIFIC DATA & OUTPUT
-# ------------------------------------
-# The SQL database file (contains generated data, not source code)
-dog_app.sqlite
-
-# The folder where user uploads are saved
-uploads/
-
-# Output of the model prediction/testing
-# (Add any specific output files if they are large or temporary)
-# results/ 
-# model_output.csv
+# Ignore IDE settings
+.vscode/
+.idea/
