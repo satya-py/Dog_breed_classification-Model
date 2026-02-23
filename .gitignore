@@ -28,3 +28,18 @@ logs/
 # Ignore IDE settings
 .vscode/
 .idea/
+
+
+# Virtual environment
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Environment variables
+.env
+
+# Uploads
+uploads/
